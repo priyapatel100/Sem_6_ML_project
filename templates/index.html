@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardiovascular Disease Prediction - ML Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #e0e0e0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #1e1e2e;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .header .model-info {
+            margin-top: 15px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+        
+        .nav {
+            background: #252538;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            border-bottom: 2px solid #333;
+        }
+        
+        .nav a {
+            text-decoration: none;
+            color: #a78bfa;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .nav a:hover, .nav a.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .form-container {
+            padding: 40px;
+            background: #1e1e2e;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 1.3em;
+            color: #a78bfa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            color: #e0e0e0;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        
+        .form-group label .required {
+            color: #f87171;
+        }
+        
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+            background: #252538;
+            color: #e0e0e0;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            background: #2a2a3e;
+        }
+        
+        .form-group input::placeholder {
+            color: #888;
+        }
+        
+        .form-group .help-text {
+            font-size: 0.85em;
+            color: #999;
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 30px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, #252538 0%, #2a2a3e 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+        
+        .info-box h3 {
+            color: #a78bfa;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-box .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-item {
+            padding: 10px;
+            background: #1a1a2e;
+            border-radius: 6px;
+            border: 1px solid #333;
+            color: #d0d0d0;
+        }
+        
+        .info-item strong {
+            color: #a78bfa;
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>❤️ Cardiovascular Disease Prediction</h1>
+            <p>AI-Powered Health Risk Assessment using Gradient Boosting</p>
+            <div class="model-info">Model: Gradient Boosting Classifier | Dataset: Cardiovascular Disease</div>
+        </div>
+        
+        <div class="nav">
+            <a href="/" class="active">Home</a>
+            <a href="/metrics">Performance Metrics</a>
+        </div>
+        
+        <div class="form-container">
+            <div class="info-box">
+                <h3>📋 Field Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Cholesterol:</strong>
+                        1 = Normal<br>
+                        2 = Above Normal<br>
+                        3 = Well Above Normal
+                    </div>
+                    <div class="info-item">
+                        <strong>Glucose:</strong>
+                        1 = Normal<br>
+                        2 = Above Normal<br>
+                        3 = Well Above Normal
+                    </div>
+                    <div class="info-item">
+                        <strong>Lifestyle:</strong>
+                        0 = No<br>
+                        1 = Yes
+                    </div>
+                    <div class="info-item">
+                        <strong>Blood Pressure:</strong>
+                        Systolic: 70-250 mmHg<br>
+                        Diastolic: 40-200 mmHg
+                    </div>
+                </div>
+            </div>
+            
+            <form action="/predict" method="POST">
+                <div class="form-section">
+                    <h2 class="section-title">👤 Personal Information</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age_year">Age (Years) <span class="required">*</span></label>
+                            <input type="number" id="age_year" name="age_year" min="18" max="100" required placeholder="e.g., 50">
+                            <span class="help-text">Enter age in years</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gender">Gender <span class="required">*</span></label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="0">Female</option>
+                                <option value="1">Male</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="height">Height (cm) <span class="required">*</span></label>
+                            <input type="number" id="height" name="height" min="100" max="250" required placeholder="e.g., 170">
+                            <span class="help-text">Height in centimeters</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="weight">Weight (kg) <span class="required">*</span></label>
+                            <input type="number" id="weight" name="weight" min="30" max="200" step="0.1" required placeholder="e.g., 75.5">
+                            <span class="help-text">Weight in kilograms</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title">🩺 Medical Measurements</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="ap_hi">Systolic Blood Pressure (mmHg) <span class="required">*</span></label>
+                            <input type="number" id="ap_hi" name="ap_hi" min="70" max="250" required placeholder="e.g., 120">
+                            <span class="help-text">Upper number (70-250)</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ap_lo">Diastolic Blood Pressure (mmHg) <span class="required">*</span></label>
+                            <input type="number" id="ap_lo" name="ap_lo" min="40" max="200" required placeholder="e.g., 80">
+                            <span class="help-text">Lower number (40-200)</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cholesterol">Cholesterol Level <span class="required">*</span></label>
+                            <select id="cholesterol" name="cholesterol" required>
+                                <option value="">Select Level</option>
+                                <option value="1">1 - Normal</option>
+                                <option value="2">2 - Above Normal</option>
+                                <option value="3">3 - Well Above Normal</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="gluc">Glucose Level <span class="required">*</span></label>
+                            <select id="gluc" name="gluc" required>
+                                <option value="">Select Level</option>
+                                <option value="1">1 - Normal</option>
+                                <option value="2">2 - Above Normal</option>
+                                <option value="3">3 - Well Above Normal</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h2 class="section-title">🏃 Lifestyle Factors</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="smoke">Smoking <span class="required">*</span></label>
+                            <select id="smoke" name="smoke" required>
+                                <option value="">Select</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="alco">Alcohol Intake <span class="required">*</span></label>
+                            <select id="alco" name="alco" required>
+                                <option value="">Select</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="active">Physical Activity <span class="required">*</span></label>
+                            <select id="active" name="active" required>
+                                <option value="">Select</option>
+                                <option value="0">No</option>
+                                <option value="1">Yes</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">🔍 Predict Cardiovascular Risk</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+

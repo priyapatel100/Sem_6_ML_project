@@ -1,0 +1,7 @@
+model,case_1_test_size_0_2,case_1_test_size_0_3,case_1_test_size_0_4,case_2_cross_validation,case_3_hyperparameter_tuning
+Logistic Regression,0.7124,0.7119,0.7137,0.7131,0.725
+KNN,0.6897,0.6889,0.69,0.6889,0.6995
+Decision Tree,0.6133,0.6141,0.6183,0.6199,0.7269
+Random Forest,0.6898,0.6904,0.6942,0.6948,0.7306
+Gradient Boosting,0.733,0.731,0.733,0.7302,0.7313
+Naive Bayes,0.7157,0.7109,0.7106,0.7082,0.7128
